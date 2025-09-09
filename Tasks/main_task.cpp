@@ -34,7 +34,7 @@ uint32_t tick = 0;
 
 namespace remote_control = hello_world::devices::remote_control;
 static const uint8_t kRxBufLen = remote_control::kRcRxDataLen;
-static uint8_t rx_buf[kRxBufLen];
+static uint8_t rx_buf[kRxBufLen] __attribute__((section(".RAM_D1")));
 remote_control::DT7 *rc_ptr;
 
 void RobotInit(void) { rc_ptr = new remote_control::DT7(); }
