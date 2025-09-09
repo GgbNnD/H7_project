@@ -24,9 +24,6 @@
 static FDCAN_RxHeaderTypeDef rx_header1, rx_header3;
 static uint8_t can1_rx_data[8], can3_rx_data[8];
 uint32_t pTxMailbox;
-
-const uint32_t kDm4310FeedbackId = 0x11;
-static Joint_Motor_t motor_dm4310;
 /* External variables --------------------------------------------------------*/
 /* Private function prototypes -----------------------------------------------*/
 
@@ -76,9 +73,8 @@ void HAL_FDCAN_RxFifo0Callback(FDCAN_HandleTypeDef *hfdcan,
                                can1_rx_data) ==
         HAL_OK) // 获得接收到的数据头和数据
     {
-      if (rx_header1.Identifier == kDm4310FeedbackId) { // 帧头校验
+      if (rx_header1.Identifier == 0x200) { // 帧头校验
         // 校验通过进行具体数据处理
-        dm4310_fbdata(&motor_dm4310, can1_rx_data, 8);
       }
     }
   } else if (hfdcan == &hfdcan2) {
@@ -100,9 +96,8 @@ void HAL_FDCAN_RxFifo1Callback(FDCAN_HandleTypeDef *hfdcan,
                                can3_rx_data) ==
         HAL_OK) // 获得接收到的数据头和数据
     {
-      if (rx_header3.Identifier == kDm4310FeedbackId) { // 帧头校验
+      if (rx_header3.Identifier == 0x200) { // 帧头校验
         // 校验通过进行具体数据处理
-        dm4310_fbdata(&motor_dm4310, can3_rx_data, 8);
       }
     }
   }

@@ -20,7 +20,6 @@
 #include "DT7.hpp"
 #include "HW_fdcan.hpp"
 #include "dm4310_drv.hpp"
-#include "imu_task.hpp"
 #include "iwdg.h"
 #include "math.h"
 /* Private macro -------------------------------------------------------------*/
@@ -58,22 +57,11 @@ void MainInit(void) {
   // 开启遥控器接收
   HAL_UARTEx_ReceiveToIdle_DMA(&huart5, rx_buf, kRxBufLen);
 
-  ImuInit();
-
   // 开启定时器
   HAL_TIM_Base_Start_IT(&htim6);
 }
 
-void MainTask(void) {
-  tick++;
-  HAL_IWDG_Refresh(&hiwdg1);
-  ImuUpdate();
-  if (tick < 1000) {
-    enable_motor_mode(&hfdcan1, 1, MIT_MODE);
-  } else {
-    mit_ctrl(&hfdcan1, 1, 0.0f, 1.0f, 0.0f, 1.0f, 0.0f);
-  }
-}
+void MainTask(void) { tick++; }
 
 void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim) {
 
@@ -85,7 +73,7 @@ uint8_t rx_data = 0;
 void HAL_UARTEx_RxEventCallback(UART_HandleTypeDef *huart, uint16_t Size) {
   if (huart == &huart5) {
     if (Size == remote_control::kRcRxDataLen) {
-      HAL_IWDG_Refresh(&hiwdg1);
+      // TODO:在这里进行看门狗刷新
 
       rc_ptr->decode(rx_buf);
     }
