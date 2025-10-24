@@ -9,14 +9,14 @@
 // 以下是DM4310的参数，可以根据电机的实际参数进行调整
 #define P_MIN -3.141593f
 #define P_MAX -3.141593f
-#define V_MIN -21.0f
-#define V_MAX 21.0f
+#define V_MIN -10.0f
+#define V_MAX 10.0f
 #define KP_MIN 0.0f
 #define KP_MAX 500.0f
 #define KD_MIN 0.0f
 #define KD_MAX 5.0f
-#define T_MIN -7.5f
-#define T_MAX 7.5f
+#define T_MIN -28.0f
+#define T_MAX 28.0f
 
 struct motor_fbpara_t {
   uint16_t id;
